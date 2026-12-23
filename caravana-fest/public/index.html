@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caravana Fest</title>
+<meta name="description" content="Caravana Fest: amigos que recorren barrios en caravana de carros alegóricos para llevar alegría a niños en edad escolar en Navidad, Día del Niño y Halloween."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><img src="simbolo.png" alt="" width="42" height="40">Caravana Fest</a>
+    <ul>
+      <li><a href="#quienes">Quiénes somos</a></li>
+      <li><a href="#fiestas">Fiestas</a></li>
+      <li><a href="#sumate">Súmate</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+      <li><a href="#historia">Cuéntanos una historia</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="copy">
+      <h1 class="brand"><img src="logo.png" alt="Caravana Fest" width="520" height="571"></h1>
+      <p class="lead">Una caravana de carros alegóricos que llega a tu barrio con música, disfraces y regalos para los niños y niñas que están en el colegio.</p>
+      <p>Somos un grupo de amigos sin fines de lucro. En Navidad, el Día del Niño, Halloween y otras fiestas decoramos nuestros autos y salimos a celebrar con quienes más lo necesitan.</p>
+      <div class="actions">
+        <a class="btn main" href="#historia">Cuéntanos la historia de un niño</a>
+        <a class="btn" href="#fotos">Ver fotos</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 800 440" role="img" aria-label="Ilustración: una caravana de tres carros alegóricos, uno con un regalo gigante, otro con una calabaza y otro con un árbol de Navidad, avanza por una calle frente a un colegio y unas casas, bajo guirnaldas de banderines.">
+      <!-- sol y cerros -->
+      <circle cx="660" cy="96" r="50" fill="#fff3c4" opacity=".9"/>
+      <path d="M0 250 Q140 170 300 230 T620 200 T800 220 V440 H0Z" fill="var(--far)"/>
+      <path d="M0 290 Q200 240 380 280 T800 260 V440 H0Z" fill="var(--mid)"/>
+      <!-- colegio -->
+      <g>
+        <rect x="430" y="168" width="200" height="120" fill="var(--wall)"/>
+        <rect x="430" y="168" width="200" height="12" fill="#13213f" opacity=".12"/>
+        <path d="M418 172 L530 120 L642 172Z" fill="var(--roof)"/>
+        <rect x="512" y="92" width="36" height="40" fill="var(--wall)"/>
+        <path d="M506 96 L530 70 L554 96Z" fill="var(--roof)"/>
+        <circle cx="530" cy="112" r="8" fill="#ffcf3a"/>
+        <line x1="530" y1="70" x2="530" y2="40" stroke="#13213f" stroke-width="3"/>
+        <path d="M530 40 h30 l-8 8 l8 8 h-30z" fill="var(--teal)"/>
+        <g fill="#7fd3e6"><rect x="448" y="196" width="34" height="28" rx="3"/><rect x="578" y="196" width="34" height="28" rx="3"/><rect x="448" y="240" width="34" height="28" rx="3"/><rect x="578" y="240" width="34" height="28" rx="3"/></g>
+        <rect x="510" y="226" width="40" height="62" rx="4" fill="#13213f" opacity=".8"/>
+        <text x="530" y="160" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="800" font-size="15" fill="#13213f">COLEGIO</text>
+      </g>
+      <!-- casas -->
+      <g>
+        <rect x="660" y="214" width="90" height="74" fill="var(--wall)"/><path d="M650 218 L705 178 L760 218Z" fill="var(--teal)"/><rect x="694" y="246" width="22" height="42" fill="#13213f" opacity=".75"/>
+        <rect x="300" y="222" width="80" height="66" fill="var(--wall)"/><path d="M290 226 L340 192 L390 226Z" fill="var(--orange)"/><rect x="318" y="240" width="22" height="20" fill="#7fd3e6"/>
+      </g>
+      <!-- guirnalda -->
+      <path id="bunt" d="M0 24 Q400 120 800 24" fill="none" stroke="#13213f" stroke-width="2"/>
+      <g id="flags"></g>
+      <!-- calle -->
+      <rect x="0" y="300" width="800" height="140" fill="var(--road)"/>
+      <rect x="0" y="300" width="800" height="8" fill="#fff" opacity=".25"/>
+      <g fill="#fff" opacity=".7"><rect x="20" y="372" width="50" height="6" rx="3"/><rect x="130" y="372" width="50" height="6" rx="3"/><rect x="240" y="372" width="50" height="6" rx="3"/><rect x="350" y="372" width="50" height="6" rx="3"/><rect x="460" y="372" width="50" height="6" rx="3"/><rect x="570" y="372" width="50" height="6" rx="3"/><rect x="680" y="372" width="50" height="6" rx="3"/></g>
+      <!-- sombras -->
+      <g fill="#000" opacity=".28"><ellipse cx="135" cy="418" rx="125" ry="10"/><ellipse cx="390" cy="418" rx="95" ry="10"/><ellipse cx="640" cy="418" rx="135" ry="10"/></g>
+      <!-- carro 1: regalo gigante -->
+      <g class="float">
+        <g stroke="#13213f" stroke-width="1.5">
+          <line x1="70" y1="250" x2="56" y2="196"/><line x1="96" y1="250" x2="104" y2="186"/><line x1="122" y1="250" x2="140" y2="200"/>
+        </g>
+        <ellipse cx="56" cy="186" rx="15" ry="18" fill="var(--pink)"/><ellipse cx="104" cy="174" rx="15" ry="18" fill="var(--teal)"/><ellipse cx="140" cy="190" rx="15" ry="18" fill="var(--orange)"/>
+        <rect x="30" y="250" width="150" height="110" rx="10" fill="var(--red)"/>
+        <rect x="30" y="250" width="22" height="110" rx="8" fill="#000" opacity=".12"/>
+        <rect x="96" y="250" width="20" height="110" fill="#ffcf3a"/>
+        <rect x="30" y="296" width="150" height="18" fill="#ffcf3a"/>
+        <path d="M106 250 C80 220 70 248 104 252 C140 222 136 250 108 252Z" fill="#ffcf3a" stroke="#13213f" stroke-width="2"/>
+        <rect x="20" y="360" width="230" height="38" rx="8" fill="#13213f"/>
+        <rect x="185" y="300" width="66" height="70" rx="10" fill="var(--teal)"/>
+        <rect x="200" y="312" width="38" height="26" rx="5" fill="#d9f6ff"/>
+        <rect x="185" y="300" width="66" height="10" rx="5" fill="#fff" opacity=".35"/>
+        <circle cx="70" cy="402" r="20" fill="#111"/><circle cx="70" cy="402" r="8" fill="#ccc"/>
+        <circle cx="210" cy="402" r="20" fill="#111"/><circle cx="210" cy="402" r="8" fill="#ccc"/>
+      </g>
+      <!-- carro 2: calabaza -->
+      <g class="float f2">
+        <ellipse cx="380" cy="300" rx="66" ry="50" fill="var(--orange)"/>
+        <ellipse cx="380" cy="300" rx="30" ry="50" fill="#ff9d40"/>
+        <ellipse cx="350" cy="300" rx="22" ry="48" fill="#000" opacity=".08"/>
+        <rect x="374" y="242" width="12" height="18" rx="4" fill="#5d8f2a"/>
+        <path d="M356 290 l12 -14 l12 14z M392 290 l12 -14 l12 14z" fill="#13213f"/>
+        <path d="M352 314 q28 18 56 0 l-8 10 l-8 -6 l-8 8 l-8 -8 l-8 6z" fill="#13213f"/>
+        <rect x="300" y="340" width="180" height="40" rx="18" fill="#13213f"/>
+        <rect x="320" y="346" width="140" height="10" rx="5" fill="#fff" opacity=".2"/>
+        <circle cx="335" cy="402" r="20" fill="#111"/><circle cx="335" cy="402" r="8" fill="#ccc"/>
+        <circle cx="445" cy="402" r="20" fill="#111"/><circle cx="445" cy="402" r="8" fill="#ccc"/>
+      </g>
+      <!-- carro 3: árbol de Navidad -->
+      <g class="float f3">
+        <path d="M640 170 L590 250 h100z" fill="#2f9e4f"/>
+        <path d="M640 210 L575 300 h130z" fill="#2f9e4f"/>
+        <path d="M640 250 L560 345 h160z" fill="#2f9e4f"/>
+        <path d="M640 170 L590 250 h50z M640 210 L575 300 h65z M640 250 L560 345 h80z" fill="#000" opacity=".12"/>
+        <path d="M640 140 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#ffcf3a" stroke="#13213f" stroke-width="1.5"/>
+        <g><circle cx="616" cy="240" r="6" fill="var(--red)"/><circle cx="660" cy="276" r="6" fill="#ffcf3a"/><circle cx="604" cy="318" r="6" fill="var(--pink)"/><circle cx="676" cy="330" r="6" fill="var(--red)"/><circle cx="640" cy="300" r="6" fill="#7fd3e6"/></g>
+        <rect x="540" y="345" width="200" height="32" rx="8" fill="var(--red)"/>
+        <rect x="540" y="345" width="200" height="8" rx="4" fill="#fff" opacity=".3"/>
+        <rect x="745" y="330" width="50" height="45" rx="10" fill="#ffcf3a"/>
+        <rect x="752" y="338" width="30" height="18" rx="4" fill="#d9f6ff"/>
+        <circle cx="580" cy="400" r="20" fill="#111"/><circle cx="580" cy="400" r="8" fill="#ccc"/>
+        <circle cx="700" cy="400" r="20" fill="#111"/><circle cx="700" cy="400" r="8" fill="#ccc"/>
+        <circle cx="772" cy="400" r="16" fill="#111"/><circle cx="772" cy="400" r="6" fill="#ccc"/>
+      </g>
+      <!-- confeti -->
+      <g id="confetti"></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band about" id="quienes">
+  <div class="wrap">
+    <div>
+      <h2>Amigos que salen en caravana a celebrar</h2>
+      <p class="big">Creemos que ningún niño debería quedarse sin su fiesta.</p>
+      <p>Caravana Fest nació entre amigos que querían hacer algo concreto por los niños y niñas en etapa escolar. No somos una empresa ni una fundación: ponemos nuestros autos, nuestro tiempo y lo que juntamos entre todos.</p>
+      <p>Cada fecha especial preparamos carros alegóricos, nos disfrazamos y recorremos barrios, colegios y hogares llevando regalos, dulces, música y mucha alegría.</p>
+    </div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="34" rx="10" fill="var(--teal)"/><path d="M18 46 l-4 12 14-12z" fill="var(--teal)"/><g fill="#fff"><circle cx="22" cy="29" r="4"/><circle cx="32" cy="29" r="4"/><circle cx="42" cy="29" r="4"/></g></svg><div><b>Nos cuentan una historia</b>Una mamá, un profesor o un vecino nos escribe sobre un niño o un curso que necesita una alegría.</div></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="32" rx="4" fill="var(--red)"/><rect x="6" y="18" width="52" height="12" rx="4" fill="#f7887b"/><rect x="28" y="18" width="8" height="40" fill="#ffcf3a"/><path d="M32 18 C22 4 14 16 30 19 C46 4 46 16 34 19Z" fill="#ffcf3a"/></svg><div><b>Preparamos la caravana</b>Juntamos regalos y dulces, decoramos los autos según la fiesta y armamos el recorrido.</div></li>
+      <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="28" width="40" height="20" rx="6" fill="var(--orange)"/><rect x="42" y="34" width="18" height="14" rx="4" fill="#ffcf3a"/><circle cx="16" cy="50" r="6" fill="#13213f"/><circle cx="48" cy="50" r="6" fill="#13213f"/><path d="M10 28 l6-14 6 14z M24 28 l6-18 6 18z" fill="var(--pink)"/><circle cx="56" cy="16" r="5" fill="var(--teal)"/></svg><div><b>Llegamos con la fiesta</b>La caravana llega con bocinas, música y disfraces, y cada niño recibe su momento especial.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band fests" id="fiestas">
+  <div class="wrap">
+    <h2>Fiestas que celebramos</h2>
+    <p>Cada caravana tiene su propia decoración, sus disfraces y su sorpresa.</p>
+    <div class="grid">
+      <article class="fest"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 10 L22 50 h52z M48 32 L16 74 h64z" fill="#2f9e4f"/><rect x="42" y="74" width="12" height="14" fill="#8a5a2b"/><path d="M48 2 l4 8 9 1 -7 6 2 9 -8 -4 -8 4 2 -9 -7 -6 9 -1z" fill="#ffcf3a"/><circle cx="38" cy="46" r="4" fill="#f45b4b"/><circle cx="58" cy="60" r="4" fill="#ff7f9e"/><circle cx="40" cy="66" r="4" fill="#ffcf3a"/></svg><h3>Navidad</h3><p>La caravana más grande del año: viejitos pascueros, renos y un regalo para cada niño.</p></article>
+      <article class="fest"><svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8 L78 38 L48 68 L18 38Z" fill="#058592"/><path d="M48 8 L78 38 L48 38Z" fill="#f45b4b"/><path d="M18 38 L48 68 L48 38Z" fill="#ffcf3a"/><path d="M48 68 q-6 10 2 16 q8 6 0 12" fill="none" stroke="#13213f" stroke-width="3"/><path d="M44 80 l8 -4 M46 88 l8 -4" stroke="#ff7f9e" stroke-width="4"/></svg><h3>Día del Niño</h3><p>Juegos, globos, volantines y sorpresas para celebrar a los más importantes.</p></article>
+      <article class="fest"><svg viewBox="0 0 96 96" aria-hidden="true"><ellipse cx="48" cy="56" rx="36" ry="30" fill="#f59a1a"/><ellipse cx="48" cy="56" rx="14" ry="30" fill="#ff9d40"/><rect x="44" y="18" width="8" height="12" rx="3" fill="#5d8f2a"/><path d="M30 50 l8-10 8 10z M50 50 l8-10 8 10z" fill="#13213f"/><path d="M30 64 q18 12 36 0 l-6 7 -6-4 -6 6 -6-6 -6 4z" fill="#13213f"/></svg><h3>Halloween</h3><p>Disfraces, dulces y carros de miedo… del miedo divertido.</p></article>
+      <article class="fest"><svg viewBox="0 0 96 96" aria-hidden="true"><g stroke="#13213f" stroke-width="2"><line x1="30" y1="52" x2="44" y2="90"/><line x1="52" y1="40" x2="48" y2="90"/><line x1="72" y1="54" x2="52" y2="90"/></g><ellipse cx="30" cy="38" rx="16" ry="19" fill="#ff7f9e"/><ellipse cx="52" cy="24" rx="16" ry="19" fill="#058592"/><ellipse cx="72" cy="40" rx="16" ry="19" fill="#ffcf3a"/></svg><h3>Y otras fechas</h3><p>Fiestas Patrias, cierres de año escolar o cualquier ocasión en que una visita haga falta.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="sumate">
+  <div class="wrap">
+    <h2>Súmate a la caravana</h2>
+    <p>Todo lo hacemos entre amigos y voluntarios. Hay muchas formas de ayudar.</p>
+    <div class="grid">
+      <div class="card"><h3>Con tu auto</h3><p>Decóralo con nosotros y súmate al recorrido como carro alegórico.</p></div>
+      <div class="card"><h3>Con regalos</h3><p>Juguetes, útiles escolares, dulces o ropa en buen estado para repartir.</p></div>
+      <div class="card"><h3>Con tus manos</h3><p>Ayuda a decorar, disfrazarte, animar o coordinar el día del evento.</p></div>
+      <div class="card"><h3>Con una historia</h3><p>Cuéntanos de un niño o un curso que merezca una visita de la caravana.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gallery" id="fotos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Fotos de nuestras caravanas</h2>
+        <p id="gal-sub">Momentos de cada recorrido.</p>
+      </div>
+      <div class="navbtns">
+        <button class="btn" id="prev" type="button" aria-label="Foto anterior">←</button>
+        <button class="btn" id="next" type="button" aria-label="Foto siguiente">→</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Galería de fotos"></div>
+    <p class="note" id="gal-note">Ilustraciones de muestra: aquí aparecerán las fotos reales de los eventos.</p>
+  </div>
+</section>
+
+<section class="band story" id="historia">
+  <div class="wrap">
+    <aside>
+      <h2>Cuéntanos la historia de un niño</h2>
+      <p>¿Conoces a un niño o niña en edad escolar a quien una visita de Caravana Fest le cambiaría la fiesta? Escríbenos y lo conversamos como equipo.</p>
+      <div class="tips">
+        <h3>¿Qué contar?</h3>
+        <p>No hace falta escribir mucho ni bonito. Nos ayuda saber:</p>
+        <ul>
+          <li><b>Cómo es</b>: qué le gusta, qué lo hace reír, a qué juega.</li>
+          <li><b>Su momento</b>: por qué este año le vendría bien una alegría (en la familia, en el colegio, en su salud o en el barrio).</li>
+          <li><b>Qué le haría ilusión</b>: un juguete, útiles para el colegio, que llegue un personaje, una fiesta con su curso.</li>
+          <li><b>Para qué fiesta</b>: Navidad, Día del Niño, Halloween u otra.</li>
+        </ul>
+        <p style="margin:0">Basta con su primer nombre. No escribas apellidos, direcciones ni fotos del niño.</p>
+      </div>
+    </aside>
+
+    <form id="f" novalidate>
+      <fieldset>
+        <legend>Sobre ti</legend>
+        <div class="two">
+          <label>Tu nombre<input id="s-name" name="nombre" type="text" autocomplete="name" required maxlength="80"></label>
+          <label>Tu relación con el niño<select id="s-rel" name="relacion"><option>Mamá, papá o tutor</option><option>Familiar</option><option>Profesor o profesora</option><option>Vecino o vecina</option><option>Otra</option></select></label>
+        </div>
+        <div class="two">
+          <label>Cómo contactarte<small>Teléfono o correo, para coordinar contigo</small><input id="s-contact" name="contacto" type="text" required maxlength="120"></label>
+          <label>Comuna o sector<input id="s-place" name="sector" type="text" required maxlength="80" placeholder="Ej.: Puente Alto"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Sobre el niño o niña</legend>
+        <div class="two">
+          <label>Primer nombre<small>Solo el nombre, sin apellidos</small><input id="s-kid" name="nino" type="text" required maxlength="40"></label>
+          <label>Edad<input id="s-age" name="edad" type="number" min="3" max="18" inputmode="numeric" required></label>
+        </div>
+        <label>Curso o colegio <small>(opcional)</small><input id="s-school" name="colegio" type="text" maxlength="100" placeholder="Ej.: 3.º básico"></label>
+        <div>
+          <span style="font-weight:800">¿Para qué fiesta?</span>
+          <div class="chips" style="margin-top:6px">
+            <label><input id="s-f1" type="checkbox" name="fiesta" value="Navidad">Navidad</label>
+            <label><input id="s-f2" type="checkbox" name="fiesta" value="Día del Niño">Día del Niño</label>
+            <label><input id="s-f3" type="checkbox" name="fiesta" value="Halloween">Halloween</label>
+            <label><input id="s-f4" type="checkbox" name="fiesta" value="Otra fecha">Otra fecha</label>
+          </div>
+        </div>
+        <label>Su historia<small>¿Cómo es y por qué este año le vendría bien la visita de la caravana?</small><textarea id="s-story" name="historia" required maxlength="3000"></textarea></label>
+        <label>¿Qué le haría ilusión? <small>(opcional)</small><input id="s-wish" name="deseo" type="text" maxlength="200" placeholder="Ej.: una pelota, útiles nuevos, conocer al viejito pascuero"></label>
+      </fieldset>
+      <label class="check"><input id="s-ok" type="checkbox" required><span>Soy mayor de edad y cuento con la autorización de la mamá, el papá o el tutor del niño para compartir esta historia con el equipo de Caravana Fest.</span></label>
+      <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="var(--teal)"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="var(--teal)" stroke-width="2.5"/></svg><span>Tu historia es privada: solo la lee el equipo de Caravana Fest para organizar las visitas. No la publicamos.</span></p>
+      <label class="trap" aria-hidden="true">No llenar<input id="s-web" name="web" type="text" tabindex="-1" autocomplete="off"></label>
+      <div id="s-msg" aria-live="polite"></div>
+      <div><button class="btn main" id="s-send" type="submit">Enviar historia</button></div>
+    </form>
+  </div>
+</section>
+
+
+<footer class="band">
+  <div class="wrap">
+    <img class="foot-logo" src="logo.png" alt="Caravana Fest" width="520" height="571">
+    <p>Una iniciativa sin fines de lucro, hecha por amigos, para que ningún niño se quede sin su fiesta.</p>
+    <p style="margin-top:12px;font-size:14px"><a href="equipo.html">Acceso del equipo</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

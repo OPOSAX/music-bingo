@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Equipo Caravana Fest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.tabs .btn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.photos figure{margin:0;background:var(--card);border:3px solid var(--line);border-radius:20px;overflow:hidden}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{padding:10px 12px;display:grid;gap:6px}
+.login{max-width:420px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filters label{min-width:180px}
+</style>
+</head>
+<body>
+<nav aria-label="Equipo">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="simbolo.png" alt="" width="42" height="40">Caravana Fest</a>
+    <ul><li><a href="./">Volver al sitio</a></li><li><a href="#" id="logout" hidden>Cerrar sesión</a></li></ul>
+  </div>
+</nav>
+
+<main class="band">
+  <div class="wrap">
+    <h2>Panel del equipo</h2>
+
+    <form id="login" class="login" novalidate>
+      <p>Solo para el equipo de Caravana Fest. Aquí se leen las historias que llegan y se suben las fotos de los eventos.</p>
+      <label>Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+      <div id="login-msg" aria-live="polite"></div>
+      <div><button class="btn main" type="submit">Entrar</button></div>
+    </form>
+
+    <div id="app" hidden>
+      <div class="tabs" role="group" aria-label="Secciones">
+        <button class="btn" type="button" id="tab-h" aria-pressed="true">Historias</button>
+        <button class="btn" type="button" id="tab-f" aria-pressed="false">Fotos</button>
+      </div>
+
+      <section id="view-h">
+        <div class="filters">
+          <label>Mostrar<select id="filter"><option value="nueva">Por atender</option><option value="atendida">Atendidas</option><option value="todas">Todas</option></select></label>
+          <label>Buscar<input id="q" type="search" placeholder="Nombre, comuna, fiesta…"></label>
+        </div>
+        <p id="h-sub"></p>
+        <div id="h-list"></div>
+      </section>
+
+      <section id="view-f" hidden>
+        <div class="upload" style="margin-top:0">
+          <h3>Subir fotos</h3>
+          <div class="row">
+            <label>Fotos<input id="up-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+            <label>Evento<select id="up-event"><option>Navidad</option><option>Día del Niño</option><option>Halloween</option><option>Otra fecha</option></select></label>
+            <label>Fecha<input id="up-date" type="date"></label>
+          </div>
+          <label>Descripción <small>(opcional; sin nombres ni datos de los niños)</small><input id="up-caption" type="text" maxlength="140" placeholder="Llegada de la caravana al colegio"></label>
+          <div><button class="btn main" id="up-btn" type="button">Subir</button> <span id="up-status" class="note"></span></div>
+          <p class="note">Sube solo fotos en las que los niños tengan autorización de sus familias para aparecer. Máximo 10 MB por foto.</p>
+        </div>
+        <div class="photos" id="f-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KEY = 'caravana:token';
+let token = '';
+try { token = sessionStorage.getItem(KEY) || ''; } catch {}
+let stories = [];
+
+async function api(method, path, body, raw) {
+  const headers = { Authorization: 'Bearer ' + token };
+  if (body !== undefined && !raw) headers['Content-Type'] = 'application/json';
+  const r = await fetch(path, { method, headers, body: raw ? body : body === undefined ? undefined : JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { signOut(); throw new Error(data.error || 'Inicia sesión de nuevo.'); }
+  if (!r.ok) throw new Error(data.error || 'Error ' + r.status);
+  return data;
+}
+function signOut() {
+  token = '';
+  try { sessionStorage.removeItem(KEY); } catch {}
+  $('app').hidden = true;
+  $('logout').hidden = true;
+  $('login').hidden = false;
+}
+async function start() {
+  $('login').hidden = true;
+  $('app').hidden = false;
+  $('logout').hidden = false;
+  await Promise.all([loadStories(), loadPhotos()]);
+}
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('login-msg');
+  m.textContent = '';
+  try {
+    const r = await fetch('api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('pass').value }) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'No se pudo entrar.');
+    token = data.token;
+    try { sessionStorage.setItem(KEY, token); } catch {}
+    $('pass').value = '';
+    await start();
+  } catch (err) {
+    m.innerHTML = `<div class="msg warn">${esc(err.message)}</div>`;
+  }
+});
+$('logout').addEventListener('click', (e) => { e.preventDefault(); signOut(); });
+
+for (const [btn, view] of [['tab-h', 'view-h'], ['tab-f', 'view-f']]) {
+  $(btn).addEventListener('click', () => {
+    for (const [b, v] of [['tab-h', 'view-h'], ['tab-f', 'view-f']]) { $(b).setAttribute('aria-pressed', String(b === btn)); $(v).hidden = v !== view; }
+  });
+}
+
+async function loadStories() {
+  try { stories = await api('GET', 'api/admin/historias'); } catch (err) { $('h-sub').textContent = err.message; return; }
+  renderStories();
+}
+function renderStories() {
+  const f = $('filter').value;
+  const q = $('q').value.trim().toLowerCase();
+  const pend = stories.filter((s) => s.estado !== 'atendida').length;
+  $('h-sub').textContent = stories.length ? `${stories.length} historia${stories.length > 1 ? 's' : ''} en total · ${pend} por atender.` : 'Todavía no llegan historias.';
+  const rows = stories.filter((s) => (f === 'todas' || (f === 'atendida') === (s.estado === 'atendida')) && (!q || [s.nino, s.sector, s.nombre, s.colegio, (s.fiestas || []).join(' '), s.historia].join(' ').toLowerCase().includes(q)));
+  $('h-list').innerHTML = rows.length ? rows.map((r) => `<article class="entry"><header><h3 style="margin:0">${esc(r.nino)}, ${esc(r.edad)} años</h3><span class="tag ${r.estado === 'atendida' ? 'done' : ''}">${r.estado === 'atendida' ? 'Atendida' : 'Por atender'}</span></header><dl><dt>Recibida</dt><dd>${esc(new Date(r.fecha).toLocaleString('es-CL'))}</dd><dt>Fiesta</dt><dd>${esc((r.fiestas || []).join(', ') || 'Sin indicar')}</dd><dt>Comuna o sector</dt><dd>${esc(r.sector)}</dd>${r.colegio ? `<dt>Curso o colegio</dt><dd>${esc(r.colegio)}</dd>` : ''}<dt>Historia</dt><dd>${esc(r.historia)}</dd>${r.deseo ? `<dt>Le haría ilusión</dt><dd>${esc(r.deseo)}</dd>` : ''}<dt>Escribe</dt><dd>${esc(r.nombre)} (${esc(r.relacion)})</dd><dt>Contacto</dt><dd>${esc(r.contacto)}</dd></dl><div class="actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-toggle="${esc(r.id)}">${r.estado === 'atendida' ? 'Marcar por atender' : 'Marcar atendida'}</button><button class="btn" type="button" data-delete="${esc(r.id)}">Borrar</button></div></article>`).join('') : '<p>No hay historias en esta vista.</p>';
+}
+$('filter').addEventListener('change', renderStories);
+$('q').addEventListener('input', renderStories);
+$('h-list').addEventListener('click', async (e) => {
+  const t = e.target.closest('button[data-toggle]');
+  const d = e.target.closest('button[data-delete]');
+  if (t) {
+    const s = stories.find((x) => x.id === t.dataset.toggle);
+    if (!s) return;
+    t.disabled = true;
+    try { Object.assign(s, await api('PATCH', 'api/admin/historias/' + encodeURIComponent(s.id), { estado: s.estado === 'atendida' ? 'nueva' : 'atendida' })); renderStories(); } catch (err) { t.disabled = false; t.textContent = err.message; }
+  }
+  if (d) {
+    if (d.dataset.confirm !== '1') { d.dataset.confirm = '1'; d.textContent = '¿Borrar para siempre? Pulsa otra vez'; return; }
+    d.disabled = true;
+    try { await api('DELETE', 'api/admin/historias/' + encodeURIComponent(d.dataset.delete)); stories = stories.filter((x) => x.id !== d.dataset.delete); renderStories(); } catch (err) { d.disabled = false; d.textContent = err.message; }
+  }
+});
+
+async function loadPhotos() {
+  let list = [];
+  try { list = await (await fetch('api/fotos')).json(); } catch {}
+  $('f-list').innerHTML = list.length ? list.map((p) => `<figure><img src="${esc(p.url)}" alt="" loading="lazy"><figcaption><b>${esc(p.caption || 'Caravana de ' + p.event)}</b><small>${esc(p.event)}${p.date ? ' · ' + esc(p.date) : ''}</small><button class="btn" type="button" data-photo="${esc(p.id)}">Quitar foto</button></figcaption></figure>`).join('') : '<p>Todavía no hay fotos. Mientras tanto el sitio muestra ilustraciones.</p>';
+}
+$('f-list').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-photo]');
+  if (!b) return;
+  if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = '¿Quitar? Pulsa otra vez'; return; }
+  b.disabled = true;
+  try { await api('DELETE', 'api/admin/fotos/' + encodeURIComponent(b.dataset.photo)); await loadPhotos(); } catch (err) { b.disabled = false; b.textContent = err.message; }
+});
+$('up-btn').addEventListener('click', async () => {
+  const files = [...($('up-files').files || [])];
+  const st = $('up-status');
+  if (!files.length) { st.textContent = 'Elige al menos una foto.'; return; }
+  $('up-btn').disabled = true;
+  let ok = 0;
+  const qs = new URLSearchParams({ event: $('up-event').value, date: $('up-date').value, caption: $('up-caption').value.trim() });
+  for (const [i, file] of files.entries()) {
+    st.textContent = `Subiendo ${i + 1} de ${files.length}…`;
+    try { await api('POST', 'api/admin/fotos?' + qs, file, true); ok++; } catch (err) { st.textContent = `${file.name}: ${err.message}`; }
+  }
+  $('up-btn').disabled = false;
+  if (ok) { st.textContent = `${ok} foto${ok > 1 ? 's' : ''} subida${ok > 1 ? 's' : ''}.`; $('up-files').value = ''; $('up-caption').value = ''; }
+  await loadPhotos();
+});
+
+if (token) start();
+}
+</script>
+</body>
+</html>

@@ -72,3 +72,23 @@ jobs:
           curl -fsS http://127.0.0.1:3010/sfu/MediasoupClient.js | head -c 200 >/dev/null
           curl -fsS http://127.0.0.1:3010/socket.io/socket.io.esm.min.js | head -c 100 >/dev/null
           docker stop concert && docker rm concert
+
+  caravana-fest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del servidor
+        run: node --test caravana-fest/test/server.test.mjs
+      - name: Construir la imagen y comprobar que arranca
+        run: |
+          cd caravana-fest
+          printf 'ADMIN_PASSWORD=ci-password\n' > .env
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3020/health && break; sleep 2; [ "$i" = 30 ] && { docker compose logs; exit 1; }; done
+          curl -fsS http://127.0.0.1:3020/ | grep -q "Caravana Fest"
+          curl -fsS -X POST http://127.0.0.1:3020/api/historias -H 'Content-Type: application/json' -d '{"nombre":"CI","contacto":"ci","sector":"CI","nino":"Prueba","edad":"8","historia":"Prueba","autorizacion":true}'
+          docker compose exec -T web cat /data/historias.json | grep -q Prueba
+          docker compose down -v

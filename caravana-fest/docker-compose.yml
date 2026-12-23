@@ -1,0 +1,13 @@
+# Caravana Fest en el mismo servidor que Bingo Hit. Ver README.md.
+name: caravana-fest
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - caravana_data:/data
+    ports:
+      - "127.0.0.1:3020:3020"
+volumes:
+  caravana_data: {}
